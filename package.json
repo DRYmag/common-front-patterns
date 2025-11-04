@@ -15,12 +15,14 @@
         "@nestjs/common": "11.0.0",
         "@nestjs/core": "11.0.0",
         "@nestjs/platform-express": "11.0.0",
-        "axios": "^1.13.1",
+        "axios": "1.13.1",
         "react": "19.0.0",
         "react-dom": "19.0.0",
         "react-router-dom": "6.29.0",
         "reflect-metadata": "0.1.13",
         "rxjs": "7.8.2",
+        "vue": "3.5.13",
+        "vue-router": "4.5.0",
         "zone.js": "0.15.1"
     },
     "devDependencies": {
@@ -42,6 +44,7 @@
         "@nx/node": "22.0.2",
         "@nx/react": "22.0.2",
         "@nx/vite": "22.0.2",
+        "@nx/vue": "22.0.2",
         "@nx/web": "22.0.2",
         "@nx/webpack": "22.0.2",
         "@nx/workspace": "22.0.2",
@@ -55,7 +58,9 @@
         "@types/react-dom": "19.0.0",
         "@typescript-eslint/utils": "8.46.2",
         "@vitejs/plugin-react": "4.2.0",
+        "@vitejs/plugin-vue": "6.0.1",
         "@vitest/ui": "3.0.0",
+        "@vue/test-utils": "2.4.6",
         "angular-eslint": "20.5.0",
         "autoprefixer": "10.4.21",
         "eslint": "9.38.0",
@@ -77,6 +82,7 @@
         "typescript-eslint": "8.46.2",
         "vite": "7.0.0",
         "vitest": "3.0.0",
+        "vue-tsc": "2.2.8",
         "webpack-cli": "5.1.4"
     }
 }

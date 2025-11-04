@@ -15,6 +15,7 @@ async function bootstrap() {
         origin: process.env.ALLOWED_ORIGINS?.split(',') || [
             'http://localhost:4200',
             'http://localhost:4201',
+            'http://localhost:4202',
             'http://localhost:3000',
         ],
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
