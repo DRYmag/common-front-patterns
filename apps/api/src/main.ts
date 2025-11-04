@@ -12,12 +12,7 @@ async function bootstrap() {
 
     // Configuration CORS
     app.enableCors({
-        origin: process.env.ALLOWED_ORIGINS?.split(',') || [
-            'http://localhost:4200',
-            'http://localhost:4201',
-            'http://localhost:4202',
-            'http://localhost:3000',
-        ],
+        origin: '*',
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
         allowedHeaders: ['Content-Type', 'Authorization'],
         credentials: true,
