@@ -1,0 +1,72 @@
+{
+    "name": "elm",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/elm/src",
+    "projectType": "application",
+    "tags": [],
+    "targets": {
+        "build": {
+            "executor": "@nx/webpack:webpack",
+            "outputs": ["{options.outputPath}"],
+            "defaultConfiguration": "production",
+            "options": {
+                "compiler": "tsc",
+                "outputPath": "dist/apps/elm",
+                "index": "apps/elm/src/index.html",
+                "baseHref": "/",
+                "main": "apps/elm/src/main.js",
+                "tsConfig": "apps/elm/tsconfig.app.json",
+                "assets": [
+                    {
+                        "input": "apps/elm/public",
+                        "glob": "**/*",
+                        "output": "."
+                    },
+                    {
+                        "input": "apps/elm",
+                        "glob": "*.md",
+                        "output": "."
+                    }
+                ],
+                "styles": ["apps/elm/src/styles.css"],
+                "scripts": [],
+                "webpackConfig": "apps/elm/webpack.config.js"
+            },
+            "configurations": {
+                "development": {
+                    "extractLicenses": false,
+                    "optimization": false,
+                    "sourceMap": true,
+                    "vendorChunk": true
+                },
+                "production": {
+                    "fileReplacements": [],
+                    "optimization": true,
+                    "outputHashing": "all",
+                    "sourceMap": false,
+                    "namedChunks": false,
+                    "extractLicenses": true,
+                    "vendorChunk": false
+                }
+            }
+        },
+        "serve": {
+            "executor": "@nx/webpack:dev-server",
+            "defaultConfiguration": "development",
+            "options": {
+                "buildTarget": "elm:build",
+                "hmr": false,
+                "port": 4204
+            },
+            "configurations": {
+                "development": {
+                    "buildTarget": "elm:build:development"
+                },
+                "production": {
+                    "buildTarget": "elm:build:production"
+                }
+            }
+        }
+    }
+}
+

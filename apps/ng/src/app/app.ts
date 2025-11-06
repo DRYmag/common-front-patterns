@@ -7,6 +7,4 @@ import { RouterModule } from '@angular/router';
     templateUrl: './app.html',
     styles: ``,
 })
-export class App {
-    protected title = 'ng';
-}
+export class App {}

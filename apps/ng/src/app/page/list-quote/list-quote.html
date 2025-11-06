@@ -2,9 +2,7 @@
     class="text-2xl font-bold border-b border-gray-200 pb-4 mb-4 flex items-center justify-between"
 >
     Citations
-    <a
-        routerLink="/quote/new"
-        class="text-lime-600 font-normal text-lg"
+    <a routerLink="/quote/new" class="text-lime-600 font-normal text-lg"
         >Ajouter</a
     >
 </h1>
@@ -18,13 +16,19 @@
 
 <div class="space-y-2">
     @if (isLoading()) {
+
     <app-card [isPrimary]="true">Chargement des citations en cours...</app-card>
+
     } @else { @for (quote of quotes(); track quote.id) {
+
     <a [routerLink]="['/quote', quote.id]" appCard>
         <div class="text-lg mb-2">{{ quote.quote }}</div>
         <div class="text-lime-700">{{ quote.author }}</div>
     </a>
+
     } @empty {
+
     <app-card>Aucune citation trouvée</app-card>
+
     } }
 </div>

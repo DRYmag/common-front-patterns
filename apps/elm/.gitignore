@@ -1,0 +1,10 @@
+# Elm
+elm-stuff/
+
+# Build outputs
+*.js.map
+elm.js
+
+# Dependencies
+node_modules/
+

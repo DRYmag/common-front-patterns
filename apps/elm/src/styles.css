@@ -1,0 +1,170 @@
+/* Reset basique */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+/* Container */
+.container {
+    padding: 1rem;
+}
+
+/* Titres */
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Liens */
+.link-primary {
+    color: #65a30d;
+    text-decoration: none;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+.link-primary:hover {
+    text-decoration: underline;
+}
+
+/* Inputs */
+.input {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #65a30d;
+    box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.1);
+}
+
+textarea.input {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Formulaires */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group-large {
+    margin-bottom: 2rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+/* Boutons */
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn-primary {
+    background-color: #65a30d;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #4d7c0f;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Cartes */
+.card {
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background-color: white;
+}
+
+.card-primary {
+    background-color: #65a30d;
+    border-color: #65a30d;
+    color: white;
+}
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-content {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-author {
+    color: #4d7c0f;
+}
+
+/* Listes */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Layout */
+.flex {
+    display: flex;
+}
+
+.flex-end {
+    justify-content: flex-end;
+}
+
+.flex-gap {
+    gap: 1rem;
+}
+
+/* Utilitaires */
+.block {
+    display: block;
+}
+
+.w-full {
+    width: 100%;
+}
+
