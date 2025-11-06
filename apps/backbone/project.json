@@ -1,0 +1,70 @@
+{
+    "name": "backbone",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/backbone/src",
+    "projectType": "application",
+    "tags": [],
+    "targets": {
+        "build": {
+            "executor": "@nx/webpack:webpack",
+            "outputs": ["{options.outputPath}"],
+            "defaultConfiguration": "production",
+            "options": {
+                "compiler": "tsc",
+                "outputPath": "dist/apps/backbone",
+                "index": "apps/backbone/src/index.html",
+                "baseHref": "/",
+                "main": "apps/backbone/src/main.coffee",
+                "tsConfig": "apps/backbone/tsconfig.app.json",
+                "assets": [
+                    "apps/backbone/src/favicon.ico",
+                    "apps/backbone/src/assets",
+                    {
+                        "input": "apps/backbone",
+                        "glob": "*.md",
+                        "output": "."
+                    }
+                ],
+                "styles": ["apps/backbone/src/styles.css"],
+                "scripts": [],
+                "webpackConfig": "apps/backbone/webpack.config.js"
+            },
+            "configurations": {
+                "development": {
+                    "extractLicenses": false,
+                    "optimization": false,
+                    "sourceMap": true,
+                    "vendorChunk": true
+                },
+                "production": {
+                    "fileReplacements": [],
+                    "optimization": true,
+                    "outputHashing": "all",
+                    "sourceMap": false,
+                    "namedChunks": false,
+                    "extractLicenses": true,
+                    "vendorChunk": false
+                }
+            }
+        },
+        "serve": {
+            "executor": "@nx/webpack:dev-server",
+            "defaultConfiguration": "development",
+            "options": {
+                "buildTarget": "backbone:build",
+                "hmr": true,
+                "port": 4203
+            },
+            "configurations": {
+                "development": {
+                    "buildTarget": "backbone:build:development"
+                },
+                "production": {
+                    "buildTarget": "backbone:build:production"
+                }
+            }
+        }
+    }
+}
+
+
