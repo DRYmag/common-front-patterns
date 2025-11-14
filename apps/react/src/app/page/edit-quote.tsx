@@ -5,74 +5,23 @@ import { api } from '../api/api';
 import Card from '../shared/card';
 
 export function EditQuote() {
-    const { id } = useParams();
-    const navigate = useNavigate();
-    const { quote, isLoading } = useQuote(id ? parseInt(id, 10) : undefined);
-    const [formData, setFormData] = useState({
-        quote: '',
-        author: '',
-    });
-
-    useEffect(() => {
-        if (quote) {
-            setFormData({
-                quote: quote.quote,
-                author: quote.author,
-            });
-        }
-    }, [quote]);
-
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
-        const { name, value } = e.target;
-
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
+        // TODO
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
-        if (quote) {
-            await api.updateQuote({
-                id: quote.id,
-                quote: formData.quote,
-                author: formData.author,
-            });
-        } else {
-            await api.createQuote({
-                quote: formData.quote,
-                author: formData.author,
-            });
-        }
-
-        navigate('/quote');
+        // TODO
     };
 
     const handleDelete = async () => {
-        if (!quote) return;
-
-        await api.deleteQuote(quote.id);
-
-        navigate('/quote');
+        // TODO
     };
-
-    if (isLoading) {
-        return (
-            <div className="p-4">
-                <Card isPrimary>Chargement...</Card>
-            </div>
-        );
-    }
 
     return (
         <div className="p-4">
-            <h1 className="text-2xl font-bold border-b border-gray-200 pb-4 mb-4">
-                {quote ? 'Modifier' : 'Créer'}
-            </h1>
+            <h1 className="text-2xl font-bold border-b border-gray-200 pb-4 mb-4">a</h1>
 
             <form onSubmit={handleSubmit}>
                 <div className="mb-4">
@@ -84,8 +33,6 @@ export function EditQuote() {
                         id="quote"
                         name="quote"
                         rows={5}
-                        value={formData.quote}
-                        onChange={handleChange}
                         required
                     />
                 </div>
@@ -99,22 +46,17 @@ export function EditQuote() {
                         id="author"
                         name="author"
                         type="text"
-                        value={formData.author}
-                        onChange={handleChange}
                         required
                     />
                 </div>
 
                 <div className="flex justify-end gap-4">
-                    {quote && (
-                        <button
-                            type="button"
-                            className="bg-red-600 text-white px-4 py-2 rounded-md disabled:opacity-50"
-                            onClick={handleDelete}
-                        >
-                            Supprimer
-                        </button>
-                    )}
+                    <button
+                        type="button"
+                        className="bg-red-600 text-white px-4 py-2 rounded-md disabled:opacity-50"
+                    >
+                        Supprimer
+                    </button>
                     <button
                         type="submit"
                         className="bg-lime-600 text-white px-4 py-2 rounded-md disabled:opacity-50"
